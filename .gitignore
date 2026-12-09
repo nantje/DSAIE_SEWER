@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- data nooit in git ---
+data/
+**/data/
+*.zip
+*.csv
+
+# --- python/notebook rommel ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
