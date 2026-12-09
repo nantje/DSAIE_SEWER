@@ -223,8 +223,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 # --- data nooit in git ---
-data/
-**/data/
+/data/
 *.zip
 *.csv
 
@@ -233,3 +232,4 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .env
+/data/
