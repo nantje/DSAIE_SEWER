@@ -1,9 +1,13 @@
-"""Evaluate best_unet.pt on the held-out test images and save figures to results/.
+"""Evaluate src/evaluation/results/best_unet.pt on the held-out test images and save figures
+to src/evaluation/results/ (plus the training curve, from train_log.txt in that folder).
 
-Run after train.py has finished:  python visualize.py
+Run after segmentation_train.py has finished (from any folder; paths are resolved from the repo root):
+    python src/evaluation/segmentation_visualize.py
 """
 import os
 import re
+import sys
+from pathlib import Path
 
 import albumentations as A
 import cv2
@@ -17,9 +21,13 @@ from albumentations.pytorch import ToTensorV2
 from matplotlib.patches import Patch
 from sklearn.model_selection import train_test_split
 
-from sewer_dataset import CLASSES, NUM_CLASSES, list_samples
+REPO = Path(__file__).resolve().parents[2]  # DSAIE_SEWER/
+sys.path.insert(0, str(REPO))
+from src.segmentation_load_data import CLASSES, NUM_CLASSES, list_samples  # noqa: E402
 
-ROOT, OUT, H, W = "UK_data", "results", 384, 512
+ROOT = REPO / "data" / "UK_data"
+OUT = REPO / "src" / "evaluation" / "results"  # weights and train_log.txt are read from here too
+H, W = 384, 512
 N_EXAMPLES = 12  # test images shown in the example grid
 
 # One colour per class (RGB, 0-1); background is transparent in overlays
@@ -46,7 +54,7 @@ def overlay(img, mask, alpha=0.5):
 
 
 def plot_training_curve(log_path):
-    """Plot per-epoch validation IoU from the console log written by train.py (if saved)."""
+    """Plot per-epoch validation IoU from the console log of segmentation_train.py (if saved)."""
     raw = open(log_path, "rb").read()
     text = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8", "ignore")
     epochs, miou, per_class = [], [], {n: [] for n in NAMES[1:]}
@@ -67,14 +75,14 @@ def plot_training_curve(log_path):
     plt.plot(epochs, miou, color="black", lw=2.5, label="mean (defects)")
     plt.xlabel("epoch"); plt.ylabel("validation IoU"); plt.ylim(0, 1); plt.grid(alpha=0.3)
     plt.legend(fontsize=8, ncol=2); plt.title("Validation IoU during training"); plt.tight_layout()
-    plt.savefig(f"{OUT}/training_curve.png", dpi=150); plt.close()
-    print(f"saved {OUT}/training_curve.png")
+    plt.savefig(OUT / "training_curve.png", dpi=150); plt.close()
+    print(f"saved {OUT / 'training_curve.png'}")
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
 
-    # Recreate exactly the same split as train.py (same stratification and random_state)
+    # Recreate exactly the same split as segmentation_train.py (same stratification and random_state)
     samples = list_samples(ROOT)
     _, rest = train_test_split(samples, test_size=0.30, stratify=[s[3] for s in samples], random_state=42)
     _, test_s = train_test_split(rest, test_size=0.50, stratify=[s[3] for s in rest], random_state=42)
@@ -82,7 +90,7 @@ def main():
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     model = smp.Unet("efficientnet-b3", encoder_weights=None, in_channels=3, classes=NUM_CLASSES)
-    model.load_state_dict(torch.load("best_unet.pt", map_location=dev))
+    model.load_state_dict(torch.load(OUT / "best_unet.pt", map_location=dev))
     model.to(dev).eval()
     tf = A.Compose([A.Resize(H, W), A.Normalize(), ToTensorV2()])
 
@@ -117,7 +125,7 @@ def main():
     plt.axhline(iou[1:].mean(), color="black", ls="--", label=f"mean = {iou[1:].mean():.2f}")
     plt.ylabel("test IoU"); plt.ylim(0, 1); plt.xticks(rotation=30, ha="right")
     plt.legend(); plt.title("Test IoU per defect class"); plt.tight_layout()
-    plt.savefig(f"{OUT}/test_iou_per_class.png", dpi=150); plt.close()
+    plt.savefig(OUT / "test_iou_per_class.png", dpi=150); plt.close()
 
     # Confusion matrix, normalised per true class: row = what it really is, column = what the model said
     norm = conf / np.maximum(conf.sum(1, keepdims=True), 1)
@@ -130,7 +138,7 @@ def main():
     plt.xticks(range(NUM_CLASSES), NAMES, rotation=45, ha="right"); plt.yticks(range(NUM_CLASSES), NAMES)
     plt.xlabel("predicted class"); plt.ylabel("true class"); plt.colorbar(fraction=0.046)
     plt.title("Pixel confusion matrix (test, row-normalised)"); plt.tight_layout()
-    plt.savefig(f"{OUT}/confusion_matrix.png", dpi=150); plt.close()
+    plt.savefig(OUT / "confusion_matrix.png", dpi=150); plt.close()
 
     # ---- Example predictions: image | true mask | predicted mask -----------
     n = len(examples)
@@ -143,10 +151,11 @@ def main():
     fig.legend(handles=[Patch(color=COLORS[c], label=NAMES[c]) for c in range(1, NUM_CLASSES)],
                loc="upper center", ncol=4, fontsize=9, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.98))
-    fig.savefig(f"{OUT}/test_examples.png", dpi=110); plt.close(fig)
+    fig.savefig(OUT / "test_examples.png", dpi=110); plt.close(fig)
 
-    if os.path.exists("train_log.txt"):
-        plot_training_curve("train_log.txt")
+    log = OUT / "train_log.txt"
+    if log.exists():
+        plot_training_curve(log)
     print(f"\nFigures saved in {OUT}/")
 
 
