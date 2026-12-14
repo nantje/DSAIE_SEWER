@@ -76,4 +76,33 @@ if existing_files:
     print(f"Size: {width}x{height} | Mode: {mode}")
 ````
 
+To save the sampeled relative path use `save_paths` from [`data_prep.py`](./data_prep.py)
 
+```
+from pathlib import Path
+from data_prep import check_files, load_metadata, sample_paths, save_paths
+
+df_meta = load_metadata("path/to/metadata.csv")
+df_sampled = sample_paths(df_meta, n=55, seed=42)
+check_files(df_sampled, data_root="path/to/images_dir")
+
+save_paths(df_sampled, Path("path/to/annotations_dir") / "SewerML_Test.csv")
+```
+
+### Run Zero-Shot Inference (UK Data)
+
+To run a zero-shot inference pass on the UK dataset using a pretrained checkpoint (such as tresnet_m-e2e-version_1.pth), execute inference.py from the [ZeroShotUK](./ZeroShotUK) folder pointing to your annotations (SewerML_Test.csv), images folder, and checkpoint:
+
+```
+cd path/to/Sewer_ML
+
+python inference.py \
+  --ann_root "path/to/annotations_dir" \
+  --data_root "path/to/images_dir" \
+  --model_path "path/to/tresnet_m-e2e-version_1.pth" \
+  --best_weights \
+  --results_output "path/to/results_uk" \
+  --split Test \
+  --batch_size 8 \
+  --workers 0
+````

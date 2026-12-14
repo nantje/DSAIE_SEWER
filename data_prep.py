@@ -44,3 +44,10 @@ def show_image(img_path: str | Path, show: bool = True) -> tuple[int, int, str]:
             plt.title(f"{Path(img_path).name} ({w}x{h}, {mode})")
             plt.show()
     return w, h, mode
+
+def save_paths(df_files: pd.DataFrame, out_csv: str | Path) -> Path:
+    """Save sampled filenames DataFrame to a CSV file."""
+    out_path = Path(out_csv)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    df_files.to_csv(out_path, index=False, encoding="utf-8")
+    return out_path
