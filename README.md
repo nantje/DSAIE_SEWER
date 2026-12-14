@@ -34,5 +34,23 @@ The model tested is the TResNet-M, developed in the study [Sewer-ML: A Multi-Lab
 
 All the relevant function used can be found in the folder [ZeroShotUK](./ZeroShotUK). The functions were downloaded directly from the repository of the paper Sewer-ML, which can be found at this link: <https://bitbucket.org/aauvap/sewer-ml/src/master/>. 
 
+### Inspect and load the weights
 
+Since the page of the pretrained models from the original repository seems disconnected, the weights can be downloaded at this link: <https://surfdrive.surf.nl/s/qLTX2dKr8FEgtDo>. The file needs to be downloaded and insert in the data folder locally on the device, since it is too big to be uploaded inside the GitHub repository. 
+
+To run a Zero-Shot run on the UK dataset, first the pre-trained weights need to be extracted from the file. This can be done using the [InspectWeights](./InspectWeights.py) function like: 
+
+
+```python
+from inspect_weights import load_checkpoint
+
+ckpt_file = "checkpoints/tresnet_m-e2e-version_1.pth"
+
+# Option 1: Load state_dict and hyper-parameters (e.g., num_classes=17)
+state_dict, hparams = load_checkpoint(ckpt_file, device="cpu")
+print("Hyper-parameters:", hparams)
+print("Head weight shape:", state_dict["head.fc.weight"].shape)
+
+# Option 2: Load directly into an instantiated model
+# load_checkpoint(ckpt_file, model=my_tresnet_model, device="cpu")
 
