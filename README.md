@@ -44,7 +44,7 @@ To run a Zero-Shot run on the UK dataset, first the pre-trained weights need to 
 ```python
 from inspect_weights import load_checkpoint
 
-ckpt_file = "checkpoints/tresnet_m-e2e-version_1.pth"
+ckpt_file = "data/tresnet_m-e2e-version_1.pth"
 
 # Option 1: Load state_dict and hyper-parameters (e.g., num_classes=17)
 state_dict, hparams = load_checkpoint(ckpt_file, device="cpu")
@@ -53,4 +53,27 @@ print("Head weight shape:", state_dict["head.fc.weight"].shape)
 
 # Option 2: Load directly into an instantiated model
 # load_checkpoint(ckpt_file, model=my_tresnet_model, device="cpu")
+````
+
+### Prepare the dataset
+
+To run a first Zero-Shot pass, preprocessing the data is necessary. The `MultiLabelDatasetInference` dataset class expects a CSV containing a `Filename` column with relative image paths. Helper functions for sampling, checking files, and inspecting images are available in [`data_prep.py`](./data_prep.py).
+
+An example of how to use them is shown below:
+
+
+```python
+from data_prep import check_files, load_metadata, sample_paths, show_image
+
+# Load metadata, sample relative paths, and check availability on disk
+df_meta = load_metadata("path/to/metadata.csv")
+df_sampled = sample_paths(df_meta, n=55, seed=42)
+existing_files = check_files(df_sampled, data_root="path/to/images_root")
+
+# Inspect dimensions, mode, and plot the first available image
+if existing_files:
+    width, height, mode = show_image(existing_files[0], show=True)
+    print(f"Size: {width}x{height} | Mode: {mode}")
+````
+
 
