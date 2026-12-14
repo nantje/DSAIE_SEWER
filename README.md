@@ -89,6 +89,27 @@ check_files(df_sampled, data_root="path/to/images_dir")
 save_paths(df_sampled, Path("path/to/annotations_dir") / "SewerML_Test.csv")
 ```
 
+
+### TResNet-M and InPlace-ABN
+
+TResNet-M, like the other TResNet variants, replaces the usual "BatchNorm + activation"
+pair with In-Place Activated Batch Normalization (InPlace-ABN). This single layer does
+both operations (Leaky ReLU or identity in this code) and overwrites its input instead
+of storing extra intermediate tensors, which saves GPU memory during training and
+allows larger batches. It is still required for inference and fine-tuning, because the
+pre-trained weights were trained with these layers. To run the model, first install
+PyTorch, then run `pip install inplace-abn`. The package is compiled during
+installation, so you need a C++ compiler and, for GPU use, a CUDA toolkit compatible
+with your PyTorch build (Linux recommended). `inplace-abn` is not listed in
+`pl_environment.yml`, so it must be installed separately. The model code must be in a
+`multilabel_models/` folder, as `ml_models.py` imports it from there.
+
+For a simple use run this cell in a notebook and restart the kernell before running the model. 
+
+```
+%pip install inplace-abn pandas
+```
+
 ### Run Zero-Shot Inference (UK Data)
 
 To run a zero-shot inference pass on the UK dataset using a pretrained checkpoint (such as tresnet_m-e2e-version_1.pth), execute inference.py from the [ZeroShotUK](./ZeroShotUK) folder pointing to your annotations (SewerML_Test.csv), images folder, and checkpoint:
