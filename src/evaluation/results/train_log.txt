@@ -1,0 +1,70 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+config.json: 100%|████████████████████████████████████████████████████████████████████████████| 106/106 [00:00<?, ?B/s]
+C:\Users\ian\tudelft-conda\envs\dsaie\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\ian\.cache\huggingface\hub\models--smp-hub--efficientnet-b3.imagenet. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\ian\tudelft-conda\envs\dsaie\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\ian\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+model.safetensors: downloading bytes: █████████████████████████████████████████████████████████████| 46.6MB, 4.20MB/s
+model.safetensors: reconstructing file: 100%|█████████████████████████████████████████████| 49.3MB / 49.3MB, 4.65MB/s
+epoch   0   94.5s  loss 0.810  defect mIoU 0.022  crack=0.00  fracture=0.03  displaced joint=0.02  root=0.02  attached deposit=0.00  settled deposit=0.01  obstacle=0.03  water level=0.07
+epoch   1   38.8s  loss 0.652  defect mIoU 0.031  crack=0.00  fracture=0.02  displaced joint=0.03  root=0.04  attached deposit=0.00  settled deposit=0.02  obstacle=0.07  water level=0.08
+epoch   2   38.5s  loss 0.824  defect mIoU 0.045  crack=0.00  fracture=0.01  displaced joint=0.04  root=0.04  attached deposit=0.00  settled deposit=0.03  obstacle=0.10  water level=0.14
+epoch   3   38.0s  loss 0.545  defect mIoU 0.096  crack=0.00  fracture=0.00  displaced joint=0.15  root=0.02  attached deposit=0.00  settled deposit=0.03  obstacle=0.19  water level=0.37
+epoch   4   37.8s  loss 0.676  defect mIoU 0.134  crack=0.00  fracture=0.00  displaced joint=0.28  root=0.01  attached deposit=0.00  settled deposit=0.02  obstacle=0.22  water level=0.53
+epoch   5   38.6s  loss 0.493  defect mIoU 0.155  crack=0.00  fracture=0.00  displaced joint=0.37  root=0.02  attached deposit=0.00  settled deposit=0.01  obstacle=0.22  water level=0.62
+epoch   6   37.7s  loss 0.342  defect mIoU 0.165  crack=0.00  fracture=0.02  displaced joint=0.42  root=0.00  attached deposit=0.00  settled deposit=0.01  obstacle=0.23  water level=0.64
+epoch   7   38.0s  loss 0.347  defect mIoU 0.214  crack=0.00  fracture=0.19  displaced joint=0.44  root=0.00  attached deposit=0.19  settled deposit=0.02  obstacle=0.22  water level=0.66
+epoch   8   38.1s  loss 0.411  defect mIoU 0.258  crack=0.00  fracture=0.19  displaced joint=0.45  root=0.06  attached deposit=0.32  settled deposit=0.05  obstacle=0.33  water level=0.67
+epoch   9   38.1s  loss 0.353  defect mIoU 0.255  crack=0.00  fracture=0.25  displaced joint=0.43  root=0.11  attached deposit=0.31  settled deposit=0.01  obstacle=0.26  water level=0.67
+epoch  10   37.6s  loss 0.323  defect mIoU 0.272  crack=0.00  fracture=0.27  displaced joint=0.47  root=0.19  attached deposit=0.33  settled deposit=0.00  obstacle=0.25  water level=0.66
+epoch  11   37.5s  loss 0.486  defect mIoU 0.245  crack=0.00  fracture=0.11  displaced joint=0.44  root=0.17  attached deposit=0.40  settled deposit=0.00  obstacle=0.20  water level=0.64
+epoch  12   37.7s  loss 0.304  defect mIoU 0.301  crack=0.00  fracture=0.32  displaced joint=0.45  root=0.27  attached deposit=0.39  settled deposit=0.04  obstacle=0.29  water level=0.65
+epoch  13   37.4s  loss 0.514  defect mIoU 0.280  crack=0.00  fracture=0.22  displaced joint=0.46  root=0.17  attached deposit=0.41  settled deposit=0.10  obstacle=0.27  water level=0.61
+epoch  14   38.0s  loss 0.305  defect mIoU 0.323  crack=0.00  fracture=0.30  displaced joint=0.45  root=0.41  attached deposit=0.40  settled deposit=0.10  obstacle=0.32  water level=0.62
+epoch  15   37.9s  loss 0.436  defect mIoU 0.343  crack=0.00  fracture=0.36  displaced joint=0.47  root=0.43  attached deposit=0.40  settled deposit=0.14  obstacle=0.35  water level=0.59
+epoch  16   37.9s  loss 0.179  defect mIoU 0.347  crack=0.01  fracture=0.45  displaced joint=0.48  root=0.47  attached deposit=0.39  settled deposit=0.22  obstacle=0.11  water level=0.66
+epoch  17   37.8s  loss 0.389  defect mIoU 0.364  crack=0.09  fracture=0.40  displaced joint=0.47  root=0.34  attached deposit=0.45  settled deposit=0.23  obstacle=0.29  water level=0.64
+epoch  18   37.7s  loss 0.411  defect mIoU 0.365  crack=0.18  fracture=0.42  displaced joint=0.45  root=0.46  attached deposit=0.44  settled deposit=0.22  obstacle=0.16  water level=0.57
+epoch  19   37.9s  loss 0.186  defect mIoU 0.358  crack=0.16  fracture=0.41  displaced joint=0.46  root=0.40  attached deposit=0.41  settled deposit=0.19  obstacle=0.17  water level=0.66
+epoch  20   37.7s  loss 0.160  defect mIoU 0.367  crack=0.22  fracture=0.40  displaced joint=0.45  root=0.40  attached deposit=0.43  settled deposit=0.25  obstacle=0.17  water level=0.62
+epoch  21   37.9s  loss 0.199  defect mIoU 0.353  crack=0.16  fracture=0.41  displaced joint=0.42  root=0.39  attached deposit=0.41  settled deposit=0.23  obstacle=0.15  water level=0.66
+epoch  22   38.2s  loss 0.411  defect mIoU 0.398  crack=0.20  fracture=0.45  displaced joint=0.46  root=0.50  attached deposit=0.48  settled deposit=0.22  obstacle=0.24  water level=0.63
+epoch  23   37.9s  loss 0.158  defect mIoU 0.415  crack=0.22  fracture=0.43  displaced joint=0.48  root=0.48  attached deposit=0.51  settled deposit=0.20  obstacle=0.32  water level=0.67
+epoch  24   37.8s  loss 0.193  defect mIoU 0.415  crack=0.25  fracture=0.48  displaced joint=0.49  root=0.41  attached deposit=0.51  settled deposit=0.33  obstacle=0.18  water level=0.67
+epoch  25   38.1s  loss 0.263  defect mIoU 0.446  crack=0.23  fracture=0.56  displaced joint=0.47  root=0.52  attached deposit=0.53  settled deposit=0.32  obstacle=0.29  water level=0.66
+epoch  26   37.9s  loss 0.215  defect mIoU 0.440  crack=0.26  fracture=0.46  displaced joint=0.50  root=0.47  attached deposit=0.49  settled deposit=0.34  obstacle=0.33  water level=0.66
+epoch  27   38.2s  loss 0.270  defect mIoU 0.419  crack=0.26  fracture=0.44  displaced joint=0.48  root=0.46  attached deposit=0.43  settled deposit=0.40  obstacle=0.26  water level=0.62
+epoch  28   38.0s  loss 0.224  defect mIoU 0.428  crack=0.26  fracture=0.46  displaced joint=0.44  root=0.40  attached deposit=0.45  settled deposit=0.34  obstacle=0.45  water level=0.65
+epoch  29   38.0s  loss 0.217  defect mIoU 0.395  crack=0.22  fracture=0.30  displaced joint=0.47  root=0.36  attached deposit=0.50  settled deposit=0.29  obstacle=0.35  water level=0.67
+epoch  30   37.9s  loss 0.155  defect mIoU 0.415  crack=0.28  fracture=0.48  displaced joint=0.50  root=0.33  attached deposit=0.43  settled deposit=0.28  obstacle=0.38  water level=0.65
+epoch  31   37.8s  loss 0.145  defect mIoU 0.413  crack=0.28  fracture=0.43  displaced joint=0.48  root=0.44  attached deposit=0.46  settled deposit=0.31  obstacle=0.26  water level=0.64
+epoch  32   37.8s  loss 0.141  defect mIoU 0.426  crack=0.28  fracture=0.52  displaced joint=0.50  root=0.47  attached deposit=0.39  settled deposit=0.32  obstacle=0.29  water level=0.64
+epoch  33   37.8s  loss 0.112  defect mIoU 0.462  crack=0.26  fracture=0.55  displaced joint=0.51  root=0.51  attached deposit=0.44  settled deposit=0.34  obstacle=0.43  water level=0.65
+epoch  34   37.8s  loss 0.180  defect mIoU 0.460  crack=0.27  fracture=0.54  displaced joint=0.49  root=0.48  attached deposit=0.43  settled deposit=0.40  obstacle=0.39  water level=0.67
+epoch  35   37.8s  loss 0.099  defect mIoU 0.444  crack=0.26  fracture=0.53  displaced joint=0.51  root=0.48  attached deposit=0.44  settled deposit=0.36  obstacle=0.31  water level=0.66
+epoch  36   37.7s  loss 0.100  defect mIoU 0.452  crack=0.27  fracture=0.58  displaced joint=0.48  root=0.45  attached deposit=0.50  settled deposit=0.29  obstacle=0.38  water level=0.66
+epoch  37   37.7s  loss 0.110  defect mIoU 0.474  crack=0.27  fracture=0.61  displaced joint=0.53  root=0.47  attached deposit=0.45  settled deposit=0.36  obstacle=0.45  water level=0.66
+epoch  38   38.0s  loss 0.134  defect mIoU 0.471  crack=0.28  fracture=0.57  displaced joint=0.54  root=0.44  attached deposit=0.47  settled deposit=0.35  obstacle=0.45  water level=0.66
+epoch  39   37.7s  loss 0.156  defect mIoU 0.444  crack=0.27  fracture=0.57  displaced joint=0.49  root=0.43  attached deposit=0.44  settled deposit=0.30  obstacle=0.39  water level=0.66
+epoch  40   38.0s  loss 0.238  defect mIoU 0.452  crack=0.28  fracture=0.57  displaced joint=0.50  root=0.45  attached deposit=0.46  settled deposit=0.33  obstacle=0.38  water level=0.66
+epoch  41   38.0s  loss 0.115  defect mIoU 0.468  crack=0.28  fracture=0.60  displaced joint=0.51  root=0.45  attached deposit=0.45  settled deposit=0.34  obstacle=0.45  water level=0.67
+epoch  42   37.7s  loss 0.095  defect mIoU 0.463  crack=0.30  fracture=0.55  displaced joint=0.52  root=0.45  attached deposit=0.46  settled deposit=0.36  obstacle=0.39  water level=0.69
+epoch  43   37.5s  loss 0.063  defect mIoU 0.462  crack=0.30  fracture=0.55  displaced joint=0.50  root=0.46  attached deposit=0.45  settled deposit=0.35  obstacle=0.41  water level=0.69
+epoch  44   38.0s  loss 0.063  defect mIoU 0.469  crack=0.31  fracture=0.57  displaced joint=0.53  root=0.47  attached deposit=0.46  settled deposit=0.33  obstacle=0.42  water level=0.67
+epoch  45   37.8s  loss 0.069  defect mIoU 0.470  crack=0.30  fracture=0.59  displaced joint=0.50  root=0.46  attached deposit=0.47  settled deposit=0.34  obstacle=0.40  water level=0.69
+epoch  46   37.8s  loss 0.132  defect mIoU 0.468  crack=0.31  fracture=0.57  displaced joint=0.51  root=0.48  attached deposit=0.46  settled deposit=0.33  obstacle=0.41  water level=0.68
+epoch  47   37.9s  loss 0.074  defect mIoU 0.464  crack=0.31  fracture=0.57  displaced joint=0.52  root=0.48  attached deposit=0.46  settled deposit=0.33  obstacle=0.37  water level=0.67
+epoch  48   37.6s  loss 0.114  defect mIoU 0.456  crack=0.30  fracture=0.55  displaced joint=0.51  root=0.48  attached deposit=0.47  settled deposit=0.34  obstacle=0.33  water level=0.67
+epoch  49   37.6s  loss 0.070  defect mIoU 0.458  crack=0.29  fracture=0.55  displaced joint=0.52  root=0.47  attached deposit=0.45  settled deposit=0.33  obstacle=0.38  water level=0.67
+epoch  50   38.2s  loss 0.084  defect mIoU 0.450  crack=0.29  fracture=0.54  displaced joint=0.52  root=0.47  attached deposit=0.45  settled deposit=0.33  obstacle=0.33  water level=0.66
+epoch  51   42.8s  loss 0.072  defect mIoU 0.464  crack=0.30  fracture=0.56  displaced joint=0.52  root=0.47  attached deposit=0.46  settled deposit=0.34  obstacle=0.39  water level=0.67
+epoch  52   47.9s  loss 0.064  defect mIoU 0.455  crack=0.29  fracture=0.55  displaced joint=0.52  root=0.47  attached deposit=0.46  settled deposit=0.34  obstacle=0.34  water level=0.67
+epoch  53   46.0s  loss 0.082  defect mIoU 0.466  crack=0.29  fracture=0.57  displaced joint=0.52  root=0.47  attached deposit=0.46  settled deposit=0.33  obstacle=0.39  water level=0.68
+epoch  54   42.7s  loss 0.086  defect mIoU 0.459  crack=0.30  fracture=0.55  displaced joint=0.51  root=0.47  attached deposit=0.46  settled deposit=0.34  obstacle=0.36  water level=0.68
+epoch  55   41.8s  loss 0.075  defect mIoU 0.470  crack=0.30  fracture=0.57  displaced joint=0.51  root=0.47  attached deposit=0.47  settled deposit=0.35  obstacle=0.42  water level=0.68
+epoch  56   39.6s  loss 0.167  defect mIoU 0.471  crack=0.30  fracture=0.57  displaced joint=0.52  root=0.47  attached deposit=0.47  settled deposit=0.35  obstacle=0.42  water level=0.68
+epoch  57   39.3s  loss 0.166  defect mIoU 0.471  crack=0.30  fracture=0.57  displaced joint=0.52  root=0.47  attached deposit=0.47  settled deposit=0.34  obstacle=0.42  water level=0.68
+epoch  58   37.9s  loss 0.103  defect mIoU 0.469  crack=0.30  fracture=0.57  displaced joint=0.52  root=0.47  attached deposit=0.47  settled deposit=0.35  obstacle=0.41  water level=0.68
+epoch  59   38.1s  loss 0.047  defect mIoU 0.470  crack=0.30  fracture=0.57  displaced joint=0.52  root=0.47  attached deposit=0.47  settled deposit=0.35  obstacle=0.42  water level=0.68
