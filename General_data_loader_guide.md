@@ -4,6 +4,8 @@ Loads `UK_data` with one fixed train/val/test split, so all models can be compar
 
 **Needs:** `data/UK_data/` and `configs/uk_split.json` (the split: 639 / 134 / 135 images).
 
+The json split is created by make_uk_split.py. This file had only to be run once and doesnt need to be used anymore.
+
 ## Elements
 
 | Element | What it does |
