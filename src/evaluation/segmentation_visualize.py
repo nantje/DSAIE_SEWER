@@ -1,7 +1,7 @@
 """Evaluate src/evaluation/results/best_unet.pt on the held-out test images and save figures
 to src/evaluation/results/ (plus the training curve, from train_log.txt in that folder).
 
-Run after segmentation_train.py has finished (from any folder; paths are resolved from the repo root):
+Run after uk_segmentation_train.py has finished (from any folder; paths are resolved from the repo root):
     python src/evaluation/segmentation_visualize.py
 """
 import os
@@ -19,11 +19,10 @@ import segmentation_models_pytorch as smp
 import torch
 from albumentations.pytorch import ToTensorV2
 from matplotlib.patches import Patch
-from sklearn.model_selection import train_test_split
 
 REPO = Path(__file__).resolve().parents[2]  # DSAIE_SEWER/
 sys.path.insert(0, str(REPO))
-from src.segmentation_load_data import CLASSES, NUM_CLASSES, list_samples  # noqa: E402
+from src.general_data_loader import CLASSES, NUM_CLASSES, get_split  # noqa: E402
 
 ROOT = REPO / "data" / "UK_data"
 OUT = REPO / "src" / "evaluation" / "results"  # weights and train_log.txt are read from here too
@@ -54,7 +53,7 @@ def overlay(img, mask, alpha=0.5):
 
 
 def plot_training_curve(log_path):
-    """Plot per-epoch validation IoU from the console log of segmentation_train.py (if saved)."""
+    """Plot per-epoch validation IoU from the console log of uk_segmentation_train.py (if saved)."""
     raw = open(log_path, "rb").read()
     text = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8", "ignore")
     epochs, miou, per_class = [], [], {n: [] for n in NAMES[1:]}
@@ -82,10 +81,8 @@ def plot_training_curve(log_path):
 def main():
     os.makedirs(OUT, exist_ok=True)
 
-    # Recreate exactly the same split as segmentation_train.py (same stratification and random_state)
-    samples = list_samples(ROOT)
-    _, rest = train_test_split(samples, test_size=0.30, stratify=[s[3] for s in samples], random_state=42)
-    _, test_s = train_test_split(rest, test_size=0.50, stratify=[s[3] for s in rest], random_state=42)
+    # The fixed test set of src/general_data_loader.py, the same one every training script uses
+    test_s = get_split(str(ROOT))["test"]
     print(f"test images: {len(test_s)}")
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -100,7 +97,8 @@ def main():
     show = set(rng.choice(len(test_s), size=min(N_EXAMPLES, len(test_s)), replace=False).tolist())
 
     with torch.no_grad():
-        for i, (jpg, _, png, folder) in enumerate(test_s):
+        for i, (jpg, _, png, _) in enumerate(test_s):
+            folder = os.path.basename(os.path.dirname(jpg))
             img = cv2.cvtColor(cv2.imread(jpg), cv2.COLOR_BGR2RGB)
             true = cv2.imread(png, cv2.IMREAD_GRAYSCALE)
             x = tf(image=img)["image"].unsqueeze(0).to(dev)
